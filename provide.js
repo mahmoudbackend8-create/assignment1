@@ -440,3 +440,15 @@ console.log(funSum2);
 
 //workshop
 // - get control in  version control
+//git config --global user.name mahmoud
+//git init
+//git add test.txt
+//git add .
+//git status
+//git commit
+//git log
+//git revert
+//:x
+//git pull
+
+
