@@ -5,12 +5,22 @@ console.log(y);
 
 //#endregion
 //#region 2
-
+//wrong
 let str = 0;
 console.log(Boolean(str));
 if (str == false) {
   console.log("invalid");
 }
+
+//right
+function qq(x) {
+  if (!x) {
+    return "invaild";
+  } else {
+    return x;
+  }
+}
+console.log(qq(1));
 
 //#endregion
 //#region 3
@@ -35,7 +45,7 @@ console.log(arr2);
 //#region 6
 // const arr5 = [saturday,sunday,monday,tuesday,wednesday,thursday,friday]
 // let [0,1,2,3,4,5,6]=arr5
-const DayOfWeek = 2;
+const DayOfWeek = 10;
 switch (DayOfWeek) {
   case 0:
     console.log("saturday");
@@ -104,9 +114,9 @@ function per(person) {
 console.log(per(person));
 //#endregiony
 //#region 11
-function fun3(num1, num2, num3, num4, num5) {
+function fun3(...num) {
   const var4 = num1 + num2 + num3 + num4 + num5;
-  console.log(var4);
+  console.log(num);
 }
 fun3(1, 2, 3, 4, 5);
 //#endregion
@@ -115,13 +125,11 @@ function fun11() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       console.log("Success");
-      resolve('Success');
+      resolve("Success");
     }, 3000);
   });
 }
-fun11().then((value)=>{
-
-})
+fun11().then((value) => {});
 //#endregion
 //#region 13
 
@@ -161,13 +169,10 @@ fun6(var6);
 //#region e2
 // temporal dead zone - its the area above variable defination  that we can.t access the variable in it
 {
-//dead zone
-console.log(var7);
+  //dead zone
+  console.log(var7);
 
-  const var7 =15;
-
-
-
+  const var7 = 15;
 }
 //#endregion
 //#region e3

@@ -1,6 +1,6 @@
 // "use strict" //بتمنع تعريف المتغير بدون var or let or const
-ee = 5;
-console.log(ee);
+// ee = 5;
+// console.log(ee);
 //initialize
 var z = 5;
 //declear
@@ -24,8 +24,9 @@ var ss = 1.25;
 console.log(typeof ss);
 let xx = 5;
 xx = ++xx;
-// xx ++ تساوي xx+1
+// xx ++ تساوي xx+1 ///////////////////////////////////////////////////////////////////////////////
 console.log(xx);
+xx += 9 + 8;
 // xx= xx+ 9+ 8  تساوي  xx += 9+ 8
 //xx *= 8 + 9
 console.log(++xx);
@@ -41,7 +42,7 @@ console.log(++xx);
 // == check value
 // === check value and type
 //الفرق بين if , suitch case هو ان if تقدر تعمل فيها condition ;ike >< - switch just take values
-//control+L CLEAR THE TRMINAL
+//control+L CLEAR THE TRMINAL // determine lines
 // in terminal write node then click tab to open file
 //shorthand of if
 let age = 21;
@@ -132,7 +133,7 @@ console.log(resArrFun);
 const increment = (num1) => ++num1;
 const increment1 = increment(1);
 console.log(increment1);
-//fun in obj called mwthod - vaiable in obj called property
+//fun in obj called mwthod - vaiable in obj called property////////////////////////////////////////////
 const obj1 = {
   n1: 10,
   n2: 2,
@@ -228,7 +229,7 @@ const filRes = users.filter((values) => {
 });
 console.log(filRes);
 
-//mapc
+//map
 const mapRes = users.map((values) => {
   values.confimEmail = false;
   delete values.age;
@@ -282,6 +283,89 @@ console.log(person2);
 console.log(typeof person2);
 
 //session 4
+
+//async function - working with promise
+function four() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("four");
+      resolve(4);
+    }, 1000);
+  });
+}
+function five() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("five");
+      reject({ err: "stoppingCode" });
+    }, 2000);
+  });
+}
+function sex() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("sex");
+      resolve(6);
+    }, 3000);
+  });
+}
+
+async function execute() {
+  try {
+    const fourRes = await four(); //extract resolve value
+    console.log(fourRes);
+    await five();
+
+    await sex();
+  } catch (error) {
+    console.log({ error });
+  }
+}
+
+execute();
+
+//when you want to use reject . don.t use catch but use try-catch -to stop running remain code
+
+//calBackFunction
+function one1() {
+  setTimeout(() => {
+    console.log("print one");
+    two2();
+  }, 3000);
+}
+function two2() {
+  setTimeout(() => {
+    console.log("print two");
+    three3();
+  }, 1000);
+}
+function three3() {
+  setTimeout(() => {
+    console.log("print three");
+  }, 2000);
+}
+
+one1();
+// any thing in queue won.t run in stack before stack will be empty
+function one11(fun11) {
+  setTimeout(() => {
+    console.log("print one1");
+    fun11(three33);
+  }, 3000);
+}
+
+function two22(fun11) {
+  setTimeout(() => {
+    console.log("print two2");
+    fun11(three33);
+  }, 1000);
+}
+function three33() {
+  setTimeout(() => {
+    console.log("print three3");
+  }, 2000);
+}
+one11(two22);
 
 //promise
 
@@ -346,47 +430,6 @@ one().then((fn) => {
   }); //two
 });
 
-//async function - working with promise
-function four() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      console.log("four");
-      resolve(4);
-    }, 1000);
-  });
-}
-function five() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      console.log("five");
-      reject({ err: "stoppingCode" });
-    }, 2000);
-  });
-}
-function sex() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      console.log("sex");
-      resolve(6);
-    }, 3000);
-  });
-}
-
-async function execute() {
-  try {
-    const fourRes = await four(); //extract resolve value
-    console.log(fourRes);
-    await five();
-
-    await sex();
-  } catch (error) {
-    console.log({ error });
-  }
-}
-
-execute();
-
-//when you want to use reject . don.t use catch but use try-catch -to stop running remain code
 //try-catch
 
 //forEach
@@ -433,12 +476,48 @@ function sum2(...nums) {
   }
   return sum2;
 }
-const funSum2=sum2(1, 1, 1, 1, 1, 1)
+const funSum2 = sum2(1, 1, 1, 1, 1, 1);
 console.log(funSum2);
 
+//promise.allsettled   --  promise.any     --    promise.all
+//promise.allsettled //run in largest time of any function
+// promise.any  // return value of fisrt resolve
+//promise.all -- any one rejected so unddfied data -- must all resolved to return data
+function productDate(price) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (price > 0) {
+        resolve("price");
+      } else {
+        reject("price down");
+      }
+    }, 2000);
+  });
+}
 
+function userData(age) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (age > 30) {
+        resolve("user");
+      } else {
+        reject("age below");
+      }
+    }, 1000);
+  });
+}
+
+// const res12 = await Promise.any([productDate(0), userData(0)]);
+// const res12 = await Promise.any([productDate(1000), userData(33)]).catch((err) => {
+//   console.log(err);
+// });
+// const res12 = await Promise.all([productDate(1000), userData(33)]).catch((err) => {
+//   console.log(err);
+// });
+// console.log({ res12 });
 
 //workshop
+
 // - get control in  version control
 //git config --global user.name mahmoud
 //git init
@@ -450,5 +529,50 @@ console.log(funSum2);
 //git revert
 //:x
 //git pull
+
+//#region 10
+//lexical scope // debend on where variable not where defined
+//will see variable in function if not found will see in parant function if not will go to global scope
+
+//clouser
+
+
+let name="mm"//third
+function fun13(){
+  let name ="nn"//second
+  return function fun14(){
+    let name ="qq"//first
+    console.log(name);
+    
+  }
+}
+const resss = fun13()
+resss()
+
+function outer() {
+  let count = 0;
+  return function inner() {
+    count++;
+    console.log(count);
+  };
+}
+const outerCall = outer();
+outerCall();
+outerCall();
+//#endregion
+
+
+// git --version
+
+
+
+//cmd 
+//git config --global user.name mahmoud
+//git config --get user.name
+//git config --global user.email mahmoudbackend8@gmail.com
+//write in path folder cmd
+//git init
+//git add assignment2-01117957828.
+//git status
 
 

@@ -169,6 +169,13 @@ console.log(var7);
 
 
 }
+
+
+
+
+
+
+
 //#endregion
 //#region e3
 //  == compare between two values regardless the type of it - must be identical in values to gives true
