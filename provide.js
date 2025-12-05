@@ -574,5 +574,7 @@ outerCall();
 //git init
 //git add assignment2-01117957828.
 //git status
-
+//git commit -m "first one"
+//git log
+//git add .   -  add all files
 
