@@ -577,4 +577,5 @@ outerCall();
 //git commit -m "first one"
 //git log
 //git add .   -  add all files
-
+//git revert and add commit id -- back  undo
+//:x
